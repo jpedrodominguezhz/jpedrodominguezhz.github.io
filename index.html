@@ -438,7 +438,8 @@ const certs = [
   {em:'Anthropic', name:'Claude 101', img:'claude-101.jpg', url:'https://academy.claude.com/verify/43b13faca1b1b763b5718da89fb18235'},
   {em:'Anthropic', name:'Claude Code 101', img:'claude-code-101.jpg', url:'https://academy.claude.com/badges/76e3495a-1030-4dcd-8c4b-0cb0d3d881dc'},
   {em:'Microsoft', name:'Microsoft Power BI Data Analyst (Certificado profesional)', img:'microsoft-power-bi.jpg', url:'https://coursera.org/verify/professional-cert/IC9IR0H1VBUF'},
-  {em:'Meta', name:'Meta Marketing Science Certification Prep (Especialización)', img:'meta-marketing-science.jpg', url:'https://coursera.org/verify/specialization/HVKLF4738UG6'}
+  {em:'Meta', name:'Meta Marketing Science Certification Prep (Especialización)', img:'meta-marketing-science.jpg', url:'https://coursera.org/verify/specialization/HVKLF4738UG6'},
+  {em:'IBM', name:'IBM Digital Marketing and Growth Hacking with GenAI (Certificado profesional)', img:'ibm-digital-marketing-genai.jpg', url:'https://coursera.org/verify/professional-cert/9NIGKHTS5A13'}
 ];
 const CV = 'Pedro-Dominguez-CV.pdf';
 
@@ -517,7 +518,7 @@ const logo = k => k === 'banana' ? BANANA : k === 'powerbi' ? POWERBI : LOGOS[k]
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
-const sealColor = {Google:'#1a73e8', LinkedIn:'#0a66c2', HubSpot:'#ff7a59', Anthropic:'#d97757', Microsoft:'#737373', Meta:'#0866ff'};
+const sealColor = {Google:'#1a73e8', LinkedIn:'#0a66c2', HubSpot:'#ff7a59', Anthropic:'#d97757', Microsoft:'#737373', Meta:'#0866ff', IBM:'#0f62fe'};
 const folder = (a='#3b82f6', b='#60a5fa') => `<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M4 9a5 5 0 0 1 5-5h15l6 6h25a5 5 0 0 1 5 5v28a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="${a}"/><path d="M4 19a5 5 0 0 1 5-5h46a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="${b}"/><path d="M4 19a5 5 0 0 1 5-5h46a5 5 0 0 1 5 5v2H4z" fill="#fff" opacity=".18"/></svg>`;
 const fileIco = `<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M18 2h20l12 12v34a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff"/><path d="M38 2v9a3 3 0 0 0 3 3h9z" fill="#cbd5e1"/><rect x="19" y="30" width="26" height="12" rx="3" fill="#e5484d"/><text x="32" y="39.5" font-size="8" font-weight="800" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif">PDF</text></svg>`;
 const trashIco = `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#cfd5dc"/></linearGradient></defs><path d="M12 14h40l-4 44a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z" fill="url(#tb)" stroke="#9aa3ad" stroke-width="1.2"/><g stroke="#aab2bb" stroke-width="1.1"><path d="M20 20l2 36M26 20l1 37M32 20v37M38 20l-1 37M44 20l-2 36"/></g><g stroke="#b8c0c8" stroke-width=".9" opacity=".8"><path d="M16 28h32M17 38h30M18 48h28"/></g><rect x="9" y="9" width="46" height="7" rx="3.5" fill="#e8ecf0" stroke="#9aa3ad" stroke-width="1.2"/><g fill="#fff" opacity=".9"><rect x="22" y="2" width="12" height="16" rx="1.5" transform="rotate(-12 28 10)" stroke="#d3cbbe"/><rect x="31" y="4" width="11" height="14" rx="1.5" transform="rotate(14 36 11)" stroke="#d3cbbe"/></g></svg>`;
@@ -601,7 +602,7 @@ const apps = {
     }
     const iss = ['Todas', ...new Set(certs.map(c=>c.em))];
     if (!iss.includes(certF)) certF = 'Todas';
-    return `<h2>Certificaciones</h2><p class="lede">${certs.length} certificaciones vigentes de Google, LinkedIn, HubSpot, Anthropic (Claude), Microsoft y Meta. Abre cualquiera para ver el certificado y su enlace de verificación.</p>
+    return `<h2>Certificaciones</h2><p class="lede">${certs.length} certificaciones vigentes de Google, LinkedIn, HubSpot, Anthropic (Claude), Microsoft, Meta e IBM. Abre cualquiera para ver el certificado y su enlace de verificación.</p>
       <div class="filters" role="group" aria-label="Filtrar por emisor">${iss.map(i=>`<button data-f="${i}" aria-pressed="${i===certF}">${i}<b>${i==='Todas'?certs.length:certs.filter(c=>c.em===i).length}</b></button>`).join('')}</div>
       <div class="certs">${certs.map((c,k)=>(certF==='Todas'||c.em===certF)?`<button class="cert" data-sub="${k}">
         <div class="th">${c.img?`<img src="${esc(imgPath(c.img))}" alt="" loading="lazy">`:`<div class="ph"><span class="seal" style="background:${sealColor[c.em]}">${esc(c.em[0])}</span>Foto pendiente</div>`}</div>
