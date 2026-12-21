@@ -440,7 +440,7 @@ const certs = [
   {em:'Microsoft', name:'Microsoft Power BI Data Analyst (Certificado profesional)', img:'microsoft-power-bi.jpg', url:'https://coursera.org/verify/professional-cert/IC9IR0H1VBUF'},
   {em:'Meta', name:'Meta Marketing Science Certification Prep (Especialización)', img:'meta-marketing-science.jpg', url:'https://coursera.org/verify/specialization/HVKLF4738UG6'},
   {em:'IBM', name:'IBM Digital Marketing and Growth Hacking with GenAI (Certificado profesional)', img:'ibm-digital-marketing-genai.jpg', url:'https://coursera.org/verify/professional-cert/9NIGKHTS5A13'},
-  {em:'Amazon', name:'Fundamentos de Amazon Ads (Amazon Ads Academy)', img:'amazon-ads-fundamentos.jpg', url:'certificaciones/amazon-ads-fundamentos.jpg'}
+  {em:'Amazon', name:'Fundamentos de Amazon Ads (Amazon Ads Academy)', img:'amazon-ads-fundamentos.jpg', url:'', nolink:true}
 ];
 const CV = 'Pedro-Dominguez-CV.pdf';
 
@@ -599,7 +599,7 @@ const apps = {
       return `<div class="view"><div class="big">${c.img?`<img src="${esc(imgPath(c.img))}" alt="Certificado ${esc(c.name)}">`:`<div class="ph"><span class="seal" style="background:${sealColor[c.em]}">${esc(c.em[0])}</span>Aquí irá la foto del certificado</div>`}</div>
         <div><span class="tag">${esc(c.em)}</span><h2 style="margin-top:4px">${esc(c.name)}</h2>
         <p class="lede">Certificación oficial emitida por ${esc(c.em)}.${c.vence?` Vigente hasta el ${esc(c.vence)}.`:''} Puedes verificarla directamente en el sitio del emisor.</p>
-        ${c.url?`<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">Ver credencial ↗</a>`:`<span class="btn alt" aria-disabled="true">Link de verificación pendiente</span>`}</div></div>`;
+        ${c.nolink?'':c.url?`<a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">Ver credencial ↗</a>`:`<span class="btn alt" aria-disabled="true">Link de verificación pendiente</span>`}</div></div>`;
     }
     const iss = ['Todas', ...new Set(certs.map(c=>c.em))];
     if (!iss.includes(certF)) certF = 'Todas';
@@ -607,7 +607,7 @@ const apps = {
       <div class="filters" role="group" aria-label="Filtrar por emisor">${iss.map(i=>`<button data-f="${i}" aria-pressed="${i===certF}">${i}<b>${i==='Todas'?certs.length:certs.filter(c=>c.em===i).length}</b></button>`).join('')}</div>
       <div class="certs">${certs.map((c,k)=>(certF==='Todas'||c.em===certF)?`<button class="cert" data-sub="${k}">
         <div class="th">${c.img?`<img src="${esc(imgPath(c.img))}" alt="" loading="lazy">`:`<div class="ph"><span class="seal" style="background:${sealColor[c.em]}">${esc(c.em[0])}</span>Foto pendiente</div>`}</div>
-        <div class="in"><span class="em">${esc(c.em)}</span><b>${esc(c.name)}</b><span class="st ${c.url?'':'p'}">${c.url?'✓ Verificable':'Link pendiente'}</span></div></button>`:'').join('')}</div>`;
+        <div class="in"><span class="em">${esc(c.em)}</span><b>${esc(c.name)}</b><span class="st ${c.url||c.nolink?'':'p'}">${c.nolink?'✓ Certificado':c.url?'✓ Verificable':'Link pendiente'}</span></div></button>`:'').join('')}</div>`;
   }, crumb: sub => sub!=null ? certs[+sub].name : null},
 
   experiencia: {t:'Experiencia', c:['#8a7fd6','#b2a9ec'], w:700, render: () => `<h2>Experiencia</h2><p class="lede">Más de 10 años en Performance Marketing, siempre del lado de la cuenta que tiene que vender.</p>
